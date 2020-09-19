@@ -62,29 +62,37 @@ Command*: these are the detail command which deal with the detail logic.
 # about the test cases
 i also write some test cases to ensure the functions are well. please check "test" package
 i worte all the cases following the "Example" , see below.
+
 ======Example1=======
 [5, 2]
+
 ======Example2=======
 [1.4142135623730951454746218587388284504413604736328125]
+
 ======Example3=======
 [3]
 [0]
+
 ======Example4=======
 [5, 4, 3, 2]
 [20]
 [100]
 [20, 5]
+
 ======Example5=======
 [7, 6]
 [42]
 [10.5]
+
 ======Example6=======
 [1, 2, 3, 4, 5]
 [1, 2, 3, 20]
 [-1]
+
 ======Example7=======
 [1, 2, 3, 4, 5]
 [120]
+
 ======Example8=======
 
 com.jay.calculator.service.exception.ServiceException: insufficient numbers! 
