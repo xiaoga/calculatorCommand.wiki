@@ -1,3 +1,7 @@
+# about the function
+you can input the number and operator in console , system will calculate and display the result.
+
+# detail features
 so far it support +, -, *, /, sqrt, clear, undo
 
 +: 1+1 =2
