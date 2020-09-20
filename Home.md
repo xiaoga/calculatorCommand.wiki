@@ -26,7 +26,7 @@ You can get some information about test [here](https://github.com/xiaoga/calcula
 
 about the component diagram and class diagram please download [here in image folder](https://github.com/xiaoga/calculatorCommand/tree/master/DocumentAndImage)
 
-![component](img/component.bmp)
+![component](images/component.bmp)
 
 there are there major components in this system
 
