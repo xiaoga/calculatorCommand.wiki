@@ -4,15 +4,15 @@ you can input the number and operator in console , system will calculate and dis
 # detail features
 so far it support +, -, *, /, sqrt, clear, undo
 
-+: 1+1 =2
++: 1 1 + =》2
 
--: 2-1 =1
+-: 2 1 - =》1
 
-*: 2*3 =6
+*: 2 3 * =》6
 
-/: 6/2 =3
+/: 6 2 / =》3
 
-sqrt: 4 sqrt=2
+sqrt: 4 sqrt =》2
 
 clear: clear all the element you input. i.e. if you input 1,2,3,4,5,clear the result will be ""(empty)
 
