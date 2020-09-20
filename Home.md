@@ -1,37 +1,38 @@
-# environment
+# Environment
+
 jdk 8，maven 3.6.3，idea 2020.2
 
-# product features
-## about the function
-you can input the number and operator in console , system will calculate and display the result.
 
-## detail features
+# Releases
 
-so far it support +, -, *, /, sqrt, clear, undo
+You can get the releases jar [calculator release](https://github.com/xiaoga/calculatorCommand/tree/master/release)
 
-+: 1+1 =2
+Once you download the jar , you can run command below to test the function
 
--: 2-1 =1
+`
+java -jar calculatorDemo-2.0-SNAPSHOT-jar-with-dependencies.jar
 
-*: 2*3 =6
+`
 
-/: 6/2 =3
+# other information
 
-sqrt: 4 sqrt=2
+You can get Features  [here](https://github.com/xiaoga/calculatorCommand/wiki/Features)
 
-clear: clear all the element you input. i.e. if you input 1,2,3,4,5,clear the result will be ""(empty)
+You can get some information about test [here](https://github.com/xiaoga/calculatorCommand/wiki/About-test)
 
-undo: will undo the last operate. i.e. if you do 2 3 *,result will be 6. if you undo right after that, result will be 2 3.
+
 
 # system components introduction
 
+about the component diagram and class diagram please download [here in image folder](https://github.com/xiaoga/calculatorCommand/tree/master/DocumentAndImage)
+
 there are there major components in this system
 
-1. application IOC container
+1. container component
 
-2. calculater facade
+2. calculater component
 
-3. command funcion
+3. command component
 
 ## 1. application IOC container
 
@@ -49,16 +50,13 @@ there is a context inside this class. all the instance will be saved there.
 
 there is an init method. when it is called, system will automatically start container and init bean.
 
-there is a contextStack, which is used to save input and output.
-
-there is a undoStack, which is used to save undo info so that "undo" can be done.
 
 
 ### todo
 
 if have time i will add annotation to mark which classes need to be create and which bean need to be reference injected that will give developer better experience, and the experience will super close to spring.
 
-## 2. calculater facade
+## 2. calculater component
 
 it is the entrance of calculator engine. there are only a few logic inside.
 i use template pattern to do this part , define flow in abstract class and implement in detail class. it will be possible for us to add some other way to implement this flow via change template or add new detail class.
@@ -71,7 +69,7 @@ preProcess: do something before process
 
 postProcess: do something after process
 
-process: deal with major logic . in our case i just call command engine.
+process: deal with major logic . in our case I split input and call command engine.
 
 
 ## 3. calculater command engine
@@ -83,68 +81,40 @@ i use command pattern to solve the problem. each method is a command , all the c
 
 OperateCommandEnum: all the input command and detail command class mapping are here. it will help system understand which command should be used when receive input.
 
-commandExecutor: it is the interface of the command engine.
+commandExecutor: 
 
-CommandExecutorImpl: it implement the interface dealing with the logic. it will identify whether the command belongs to the operation or input. if it is operation, it will use the right command to solve the problem. if it is just a input thing, that will be done by it.
+it is the interface of the command engine.
 
-CalculateCommand: that is the interface of command all the command will implement that.
+CommandExecutorImpl: 
 
-AbstractCalculateCommand: there are some common functions located in this class.
+it implement the interface dealing with the logic. it will identify whether the command belongs to the operation or input. if it is operation, it will use the right command to solve the problem. if it is just a input thing, that will be done by it.
 
-Command*: these are the detail command which deal with the detail logic.
+CalculateCommand: 
+
+that is the interface of command all the command will implement that.
+
+AbstractCalculateCommand: 
+
+there are some common functions located in this class.
+
+Command*: 
+
+these are the detail command which deal with the detail logic.
+
+DataDao: 
+
+interface of the data operation layer
+
+DataDaoImpl: 
+
+implement of data operation layer to implement the function of exchanging data
+
+DataContext: 
+
+data cache. all the numbers and operations will ba saved here.
+
+there is a contextStack, which is used to save input and output.
+
+there is a undoStack, which is used to save undo info so that "undo" can be done.
 
 
-# about the test cases
-
-i also write some test cases to ensure the functions are well. please check "test" package.
-apart from that i worte all the cases following the "Example" , see below.
-
-======Example1=======
-
-[5, 2]
-
-======Example2=======
-
-[1.4142135623730951454746218587388284504413604736328125]
-
-======Example3=======
-
-[3]
-
-[0]
-
-======Example4=======
-
-[5, 4, 3, 2]
-
-[20]
-
-[100]
-
-[20, 5]
-
-======Example5=======
-
-[7, 6]
-
-[42]
-
-[10.5]
-
-======Example6=======
-
-[1, 2, 3, 4, 5]
-
-[1, 2, 3, 20]
-
-[-1]
-
-======Example7=======
-
-[1, 2, 3, 4, 5]
-
-[120]
-
-======Example8=======
-
-com.jay.calculator.service.exception.ServiceException: insufficient numbers! 
