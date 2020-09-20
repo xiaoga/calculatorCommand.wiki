@@ -26,6 +26,12 @@ You can get some information about test [here](https://github.com/xiaoga/calcula
 
 about the component diagram and class diagram please download [here in image folder](https://github.com/xiaoga/calculatorCommand/tree/master/DocumentAndImage)
 
+the component diagram describe the high level component and their dependencies.
+
+the class diagram describe the detail relationship among the classes. 
+
+if you cannot see the picture here , you can clone the project and download the picture to local and check that.
+
 ![component](images/component.bmp)
 
 there are there major components in this system
