@@ -11,7 +11,6 @@ Once you download the jar , you can run command below to test the function
 
 `
 java -jar calculatorDemo-2.0-SNAPSHOT-jar-with-dependencies.jar
-
 `
 
 # other information
