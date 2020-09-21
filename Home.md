@@ -31,7 +31,7 @@ the class diagram describe the detail relationship among the classes.
 
 if you cannot see the picture here , you can clone the project and download the picture to local and check that.
 
-![component](images/component.bmp)
+![component](https://github.com/xiaoga/calculatorCommand/blob/master/DocumentAndImage/component.jpg)
 
 there are there major components in this system
 
